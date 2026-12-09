@@ -54,7 +54,7 @@ function applyDB(r){
   o[k]=merged;
  });
  var ks=Object.keys(o).sort().reverse();if(ks.length)SEASONS=o;
- NEXT=nx?{date:nx.date,time:nx.time,home:nx.home,away:nx.away,venue:nx.venue||undefined,map:nx.map||undefined}:null;
+ NEXT=nx?{date:nx.date,time:nx.time,home:nx.home,away:nx.away,venue:nx.venue||undefined,map:nx.map||undefined}:(NEXT||null);
  if(pl.length){var g={},as2={},c={};ev.forEach(function(e){if(e.kind==="goal"&&e.scorer_id)g[e.scorer_id]=(g[e.scorer_id]||0)+1;if(e.assist_id)as2[e.assist_id]=(as2[e.assist_id]||0)+1});
   ap.forEach(function(x){c[x.player_id]=(c[x.player_id]||0)+1});PHOTOS={};
   PINFO={};P=pl.map(function(p){if(p.photo_path)PHOTOS[p.full_name]=mediaUrl(p.photo_path);PINFO[p.full_name]={pos:p.position,num:p.shirt_number,bio:p.bio,det:p.details||[]};return[p.full_name,p.base_apps+(c[p.id]||0),p.base_goals+(g[p.id]||0),p.base_assists+(as2[p.id]||0)]});
