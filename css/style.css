@@ -681,3 +681,19 @@ dialog#pm:not(.match-modal) .pmw>.ph img{
  .mb .t b{font-size:10px}
  .mb .s{max-width:52px;font-size:12px}
 }
+
+
+/* Χορηγοί */
+.sponsors-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.sponsor-main,.sponsor-secondary{min-height:210px;border:1px solid var(--line);border-radius:var(--r,6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;text-decoration:none}
+.sponsor-main{background:var(--navy);border-color:var(--navy);color:#fff;gap:12px}
+.sponsor-tier{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--mute)}
+.sponsor-main .sponsor-tier{color:#b9c9e5}
+.prototis-wordmark{font-size:clamp(28px,5vw,44px);line-height:1;font-weight:900;letter-spacing:-.055em;color:#fff}
+.prototis-wordmark span{font-weight:400;letter-spacing:-.04em}
+.sponsor-visit{font-size:12px;color:#c3d1ea}
+.sponsor-secondary{background:var(--soft);gap:10px}
+.travellers-mark{width:112px;height:112px;border-radius:8px;background:#050505;display:grid;place-items:center;overflow:hidden;padding:7px}
+.travellers-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.sponsor-secondary strong{font-size:16px;font-weight:700}
+@media(max-width:640px){.sponsors-grid{grid-template-columns:1fr}.sponsor-main,.sponsor-secondary{min-height:185px}}
