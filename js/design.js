@@ -21,9 +21,9 @@ var DESIGN_DEFAULT={
  look:{radius:6,wrap:960,dark_invert:true,hero_overlay:70,anim:true,anim_style:"up",anim_speed:600,hero_align:"left",hero_size:"normal",density:"normal",card:"line",roster:"medium",photo:"rounded",progress:true},
  stats:{kpi:true,form:true,donut:true,goals:true,leaders:true,records:true,"player-kpi":true},
  announce:{on:false,text:"",url:"",tone:"navy"},
- team:{blocks:[]},sx:{},
+ team:{blocks:[]},sponsors:{eyebrow:"PAPEI SC · PARTNERS",title:"Οι χορηγοί μας",intro:"Οι συνεργάτες που στηρίζουν την ομάδα μας.",columns:2,bg:"",fg:"",card_bg:"#ffffff",card_radius:12,card_height:174,logo_height:126,items:[{name:"PROTOETIS.GR",img:"assets/protoetis-sponsor.svg",url:"https://protoetis.gr"},{name:"PAPEI TRAVELERS",img:"assets/papei-travelers.png",url:""}]},sx:{},
  texts:{},links:[],images:{header_logo:"",hero_logo:"",hero_bg:""},
- sections:[{id:"nextsec",on:true},{id:"mc",on:true},{id:"matches",on:true},{id:"table",on:true},{id:"roster",on:true},{id:"team",on:true},{id:"stats",on:true},{id:"links",on:true}]
+ sections:[{id:"nextsec",on:true},{id:"mc",on:true},{id:"matches",on:true},{id:"table",on:true},{id:"roster",on:true},{id:"team",on:true},{id:"stats",on:true},{id:"links",on:true},{id:"sponsors",on:true}]
 };
 var DESIGN_FONTS={
  geom:{n:"Geom (προεπιλογή)",css:"Geom,Inter,system-ui,-apple-system,\"Segoe UI\",sans-serif"},
@@ -118,7 +118,7 @@ var DESIGN_OPTS={
  tsize:[["small","Μικρά λογότυπα"],["medium","Μεσαία"],["large","Μεγάλα"]],
  tone:[["navy","Μπλε"],["red","Κόκκινο"],["green","Πράσινο"],["gold","Χρυσό"]]};
 var DESIGN_STATS={kpi:"Ομαδικά στατιστικά · βασικοί αριθμοί",form:"Ομαδικά στατιστικά · φόρμα και αποτελέσματα",goals:"Ομαδικά στατιστικά · γκολ ανά αγώνα",leaders:"Ατομικά στατιστικά · σκόρερ και ασίστ", "player-kpi":"Ατομικά στατιστικά · σύνολα παικτών",records:"Ομαδικά στατιστικά · ρεκόρ και σερί"};
-var DESIGN_SECTIONS={nextsec:"Επόμενος αγώνας",mc:"Match Center",matches:"Αγώνες",table:"Βαθμολογία",roster:"Ρόστερ",team:"Η ομάδα μας",stats:"Στατιστικά",links:"Σύνδεσμοι"};
+var DESIGN_SECTIONS={nextsec:"Επόμενος αγώνας",mc:"Match Center",matches:"Αγώνες",table:"Βαθμολογία",roster:"Ρόστερ",team:"Η ομάδα μας",stats:"Στατιστικά",links:"Σύνδεσμοι",sponsors:"Χορηγοί"};
 var DESIGN_NAV_SHORT={nextsec:"Επόμενος",mc:"Αποτ.",matches:"Αγώνες",table:"Βαθμ.",roster:"Ρόστερ",team:"Ομάδα",stats:"Στατ."};
 var DESIGN_NAV=["nextsec","mc","matches","table","roster","team","stats"]; /* οι «Σύνδεσμοι» δεν μπαίνουν στο μενού */
 var TEAM_TYPES={text:"Κείμενο με φωτογραφία",people:"Πρόσωπα (π.χ. τεχνικό επιτελείο, διοίκηση)",logos:"Λογότυπα (π.χ. χορηγοί)"};
@@ -165,6 +165,8 @@ function designClean(s){
   if(typeof an.url==="string"&&/^(https?:\/\/|mailto:|#)/i.test(an.url.trim()))d.announce.url=an.url.trim().slice(0,400);
   if(typeof an.tone==="string"&&DESIGN_OPTS.tone.some(function(o){return o[0]===an.tone}))d.announce.tone=an.tone}
  d.team=teamClean(s.team);
+ var sp=s.sponsors||{},sdef=DESIGN_DEFAULT.sponsors;d.sponsors={eyebrow:tStr(sp.eyebrow==null?sdef.eyebrow:sp.eyebrow,80),title:tStr(sp.title==null?sdef.title:sp.title,120),intro:tStr(sp.intro==null?sdef.intro:sp.intro,300),columns:[1,2,3].indexOf(sp.columns)>=0?sp.columns:2,bg:tHex(sp.bg),fg:tHex(sp.fg),card_bg:tHex(sp.card_bg)||"#ffffff",card_radius:tNum(sp.card_radius,0,32,12),card_height:tNum(sp.card_height,100,300,174),logo_height:tNum(sp.logo_height,50,240,126),items:[]};
+ (Array.isArray(sp.items)?sp.items: sdef.items).slice(0,24).forEach(function(x){x=x||{};var im=tImg(x.img),nm=tStr(x.name,80),ur=tUrl(x.url);if(im||nm)d.sponsors.items.push({name:nm,img:im,url:ur})});
  d.sx={};if(s.sx&&typeof s.sx==="object")Object.keys(DESIGN_SECTIONS).forEach(function(id){var x=s.sx[id];if(!x||typeof x!=="object")return;var o={bg:tHex(x.bg),fg:tHex(x.fg),ac:tHex(x.ac),wide:x.wide===true,pt:[0,16,32,48,72,96,128].indexOf(x.pt)>=0?x.pt:null,pb:[0,16,32,48,72,96,128].indexOf(x.pb)>=0?x.pb:null};
   if(o.bg||o.fg||o.ac||o.wide||o.pt!=null||o.pb!=null)d.sx[id]=o});
  DESIGN_TEXTS.forEach(function(t){var v=s.texts&&s.texts[t[0]];if(typeof v==="string"&&v.trim())d.texts[t[0]]=v.trim().slice(0,300)});
@@ -228,6 +230,7 @@ function renderTeam(t){
     if(x.img)c.appendChild(tImgEl(x.img,x.name));else c.appendChild(tEl("span",null,x.name));g2.appendChild(c)});w.appendChild(g2)}
   host.appendChild(w)});
  return t.blocks.length>0}
+function renderSponsors(s){var host=document.getElementById("sponsors");if(!host)return false;host.textContent="";host.className="sponsors-band";if(s.bg)host.style.background=s.bg;if(s.fg)host.style.color=s.fg;var eb=tEl("p","eb",s.eyebrow),h=tEl("h2",null,s.title),intro=tEl("p","sponsors-intro",s.intro),g=tEl("div","sponsor-grid");g.style.gridTemplateColumns="repeat("+s.columns+",minmax(0,1fr))";g.style.setProperty("--sp-card-bg",s.card_bg);g.style.setProperty("--sp-card-radius",s.card_radius+"px");g.style.setProperty("--sp-card-height",s.card_height+"px");g.style.setProperty("--sp-logo-height",s.logo_height+"px");host.appendChild(eb);host.appendChild(h);if(s.intro)host.appendChild(intro);s.items.forEach(function(x){if(!x.img&&!x.name)return;var c=x.url?tEl("a","sponsor-card"):tEl("div","sponsor-card");if(x.url){c.href=x.url;c.rel="noopener noreferrer";c.target="_blank"}c.setAttribute("aria-label",x.name||"Χορηγός");if(x.img)c.appendChild(tImgEl(x.img,x.name));if(x.name)c.appendChild(tEl("span","sponsor-name",x.name));g.appendChild(c)});host.appendChild(g);return s.items.length>0}
 function applyDesign(s){
  var d=designClean(s);if(!document.querySelector("main"))return d; /* το admin δεν έχει <main>: δεν αλλάζει την όψη του */
  var st=document.getElementById("design-style");
@@ -249,8 +252,8 @@ function applyDesign(s){
  if(lc){if(lc.dataset.d==null)lc.dataset.d=lc.innerHTML;
   if(d.links.length){lc.innerHTML="";d.links.forEach(function(x){var a=document.createElement("a");a.textContent=x.t;a.href=x.u;a.rel="noopener";lc.appendChild(a)})}else lc.innerHTML=lc.dataset.d}
  var main=document.querySelector("main"),nav=document.getElementById("nav");
- var hasTeam=renderTeam(d.team),pvm=document.documentElement.classList.contains("pv");
- d.sections.forEach(function(x){var el=document.getElementById(x.id);if(el){main.appendChild(el);el.hidden=!x.on||(x.id==="team"&&!hasTeam&&!pvm)}});
+ var hasTeam=renderTeam(d.team),hasSponsors=renderSponsors(d.sponsors),pvm=document.documentElement.classList.contains("pv");
+ d.sections.forEach(function(x){var el=document.getElementById(x.id);if(el){main.appendChild(el);el.hidden=!x.on||(x.id==="team"&&!hasTeam&&!pvm)||(x.id==="sponsors"&&!hasSponsors&&!pvm)}});
  d.sections.forEach(function(x){var el=document.getElementById(x.id),o=d.sx[x.id];if(!el)return;
   if(!o){el.removeAttribute("style");el.classList.remove("sxw","sxs");return}
   var st=tVars(o),pb=o.pb!=null?o.pb:(o.bg?44:null);if(o.pt!=null)st+="padding-top:"+o.pt+"px;";if(pb!=null)st+="padding-bottom:"+pb+"px;";
