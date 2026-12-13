@@ -271,8 +271,7 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
  function sponsorEd(){var S=D.sponsors||designClean(null).sponsors;return '<p class="hint">Η ενότητα Χορηγοί λειτουργεί όπως τα προσαρμοσμένα blocks της «Ομάδας μας». Ρύθμισε φόντο, χρώματα, πλάτος, στοίχιση και κενά. Οι κάρτες λογοτύπων δεν έχουν περίγραμμα ή σκιά.</p>'+
  '<label>Μικρός τίτλος<input data-sp="eyebrow" maxlength="80" value="'+esc(S.eyebrow)+'"></label><label>Τίτλος<input data-sp="title" maxlength="120" value="'+esc(S.title)+'"></label><label>Περιγραφή<textarea data-sp="intro" rows="2" maxlength="300">'+esc(S.intro)+'</textarea></label>'+
  '<details class="ac sub" open><summary>🎨 Στυλ και χρώματα<small>φόντο, γραμματοσειρά, στοίχιση, πλάτος</small></summary><div class="in2">'+
- cxrow("data-spc","bg",S.bg,"Φόντο ενότητας")+cxrow("data-spc","fg",S.fg,"Χρώμα κειμένου")+cxrow("data-spc","ac",S.ac,"Χρώμα έμφασης")+
- cxrow("data-spc","card_bg",S.card_bg,"Φόντο καρτών λογοτύπων")+
+ function spColor(k,v,l){return '<div class="cr"><span>'+l+'</span><span><input type="color" data-spc="'+k+'" value="'+(v||"#0b2d5e")+'"><button class="btn2" data-spr="'+k+'" aria-label="Επαναφορά">↺</button></span></div>'} spColor("bg",S.bg,"Φόντο ενότητας")+spColor("fg",S.fg,"Χρώμα κειμένου")+spColor("ac",S.ac,"Χρώμα έμφασης")+spColor("card_bg",S.card_bg,"Φόντο καρτών λογοτύπων")+
  '<label>Κενό εσωτερικά: <b>'+S.padding+'</b> px<select data-sp="padding">'+opts([[0,"0"],[16,"16"],[24,"24"],[32,"32"],[38,"38"],[48,"48"],[64,"64"],[72,"72"],[96,"96"]],S.padding)+'</select></label>'+
  '<label>Στρογγυλότητα ενότητας: <b>'+S.section_radius+'</b> px<input type="range" min="0" max="40" data-sp="section_radius" value="'+S.section_radius+'"></label>'+
  '<label>Στοίχιση περιεχομένου<select data-sp="align">'+opts([["left","Αριστερά"],["center","Κέντρο"]],S.align)+'</select></label>'+
@@ -326,7 +325,7 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
    if(pp.split(":")[0]==="sx"&&kk==="wide")v=v||"";
    setPath(pp,v===false?"":v,false);if(pp.split(":")[0]==="team"&&t.type==="checkbox")D.team.blocks[+pp.split(":")[1]][kk]=t.checked;push();return}
   if(t.dataset.o){var f=DESIGN_FIELD[t.dataset.o];if(f){D.s[f.k]=f.t==="check"?t.checked:f.t==="range"?+t.value:t.value;var sp=document.querySelector('[data-ov="'+f.k+'"]');if(sp)sp.textContent=t.value}push();return}
-  if(t.dataset.sp){var sk=t.dataset.sp,sv=t.type==="range"||["columns","padding"].indexOf(sk)>=0?+t.value:t.value;D.sponsors[sk]=sv;push();return}
+  if(t.dataset.sp){var sk=t.dataset.sp,sv=t.type==="checkbox"?t.checked:t.type==="range"||["columns","padding"].indexOf(sk)>=0?+t.value:t.value;D.sponsors[sk]=sv;push();return}
   if(t.dataset.spc){D.sponsors[t.dataset.spc]=t.value;push();return}
   if(t.dataset.spiV){var sq=t.dataset.spiV.split(":");D.sponsors.items[+sq[0]][sq[1]]=t.value;push();return}
   if(t.dataset.tb){var q1=t.dataset.tb.split(":"),b1=D.team.blocks[+q1[0]];if(b1){if(q1[1]==="paras")b1.paras=t.value.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean);else b1[q1[1]]=t.value}push();return}
@@ -353,11 +352,11 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
   if(!/^image\//.test(f.type))throw"Διάλεξε αρχείο εικόνας";
   D.images[m[0]]=await up("site-media",m[3]?(f.type==="image/svg+xml"?f:await shrink(f,1200,true)):await shrink(f,2000));ctl();push();if(await probe(D.images[m[0]])){say("");toast("Η εικόνα ανέβηκε. Πάτα Δημοσίευση για να φανεί στο site.")}else say(nopub(D.images[m[0]]),1)})};
  $("pg").onclick=function(e){var t=e.target,i;
+  if(t.dataset.spr){D.sponsors[t.dataset.spr]="";keep(ctl);push();return}
   if(t.dataset.pr){setPath(t.dataset.pr,"",true);keep(ctl);push();return}
   if(t.closest&&t.closest("[data-lk2]")){applyLook(+t.closest("[data-lk2]").dataset.lk2);return}
   if(t.dataset.cc){var cc=t.dataset.cc.split(".");D.colors[cc[0]][cc[1]]="";keep(ctl);push();return}
   if(t.id==="un"){if(UNDO){D=designClean(UNDO);UNDO=null;ctl();push()}return}
-  if(t.dataset.sp==="wide"){D.sponsors.wide=t.checked;push();return}
   if(t.dataset.spa){var z=t.dataset.spa.split(":");if(z[0]==="add"){if(D.sponsors.items.length>=24){say("Μέχρι 24 χορηγοί",1);return}D.sponsors.items.push({name:"",img:"",url:""})}else if(z[0]==="del"){if(!confirm("Να διαγραφεί ο χορηγός;"))return;D.sponsors.items.splice(+z[1],1)}else if(z[0]==="up"||z[0]==="down")mv(D.sponsors.items,+z[1],z[0]==="up"?-1:1);keep(ctl);push();return}
   if(t.dataset.ta){teamAct(t.dataset.ta);return}
   if(t.dataset.pr!=null){var p=DESIGN_PRESETS[+t.dataset.pr];["light","dark"].forEach(function(m){D.colors[m].navy=p.c[m].navy;D.colors[m].acc=p.c[m].acc});ctl();push();return}
