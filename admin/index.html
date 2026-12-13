@@ -268,15 +268,24 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
  function imgs(){return DESIGN_IMAGES.map(function(m){var v=D.images[m[0]];return'<div class="box" data-img="'+m[0]+'"><b>'+m[1]+"</b>"+(v?'<p><img src="'+esc(dmedia(v))+'" alt="" style="max-height:80px;max-width:100%;background:#8884"></p>':'<p class="hint">Τωρινή: προεπιλογή</p>')+'<input type="file" accept="image/*" data-im="'+m[0]+'">'+(v?'<p><button class="btn2" data-ir="'+m[0]+'">Επαναφορά προεπιλογής</button></p>':"")+(m[0]==="hero_bg"?'<label>Σκουρότητα πάνω από τη φωτογραφία: <span id="ov">'+D.look.hero_overlay+'</span>%<input type="range" min="0" max="90" step="5" data-lk="hero_overlay" value="'+D.look.hero_overlay+'"></label>':"")+"</div>"}).join("")}
  function status(){var dirty=J(D)!==J(pub),unsaved=J(D)!==J(saved);return'<span class="pill'+(dirty?" warn":"")+'">'+(dirty?"Αδημοσίευτες αλλαγές":"Δημοσιευμένο")+"</span> "+(unsaved?'<span class="pill warn">Μη αποθηκευμένο πρόχειρο</span>':"")}
  function push(){var f=$("pv");if(f&&f.contentWindow)f.contentWindow.postMessage({type:"papei-design",settings:D},location.origin);$("st").innerHTML=status();window.onbeforeunload=J(D)!==J(saved)?function(){return"Έχεις μη αποθηκευμένες αλλαγές"}:null}
- function sponsorEd(){var S=D.sponsors||designClean(null).sponsors;return '<p class="hint">Ρύθμισε ανεξάρτητα τους χορηγούς. Η σειρά των καρτών αλλάζει με τα βέλη εδώ, ενώ η θέση ολόκληρης της ενότητας αλλάζει από την ενότητα «Ενότητες» παρακάτω.</p>'+
+ function sponsorEd(){var S=D.sponsors||designClean(null).sponsors;return '<p class="hint">Η ενότητα Χορηγοί λειτουργεί όπως τα προσαρμοσμένα blocks της «Ομάδας μας». Ρύθμισε φόντο, χρώματα, πλάτος, στοίχιση και κενά. Οι κάρτες λογοτύπων δεν έχουν περίγραμμα ή σκιά.</p>'+
  '<label>Μικρός τίτλος<input data-sp="eyebrow" maxlength="80" value="'+esc(S.eyebrow)+'"></label><label>Τίτλος<input data-sp="title" maxlength="120" value="'+esc(S.title)+'"></label><label>Περιγραφή<textarea data-sp="intro" rows="2" maxlength="300">'+esc(S.intro)+'</textarea></label>'+
- '<div class="g2"><label>Κάρτες ανά σειρά<select data-sp="columns">'+opts([[1,"1 στήλη"],[2,"2 στήλες"],[3,"3 στήλες"]],S.columns)+'</select></label><label>Ύψος κάρτας: <b>'+S.card_height+'</b> px<input type="range" min="100" max="300" step="2" data-sp="card_height" value="'+S.card_height+'"></label>'+
- '<label>Ύψος λογοτύπου: <b>'+S.logo_height+'</b> px<input type="range" min="50" max="240" step="2" data-sp="logo_height" value="'+S.logo_height+'"></label><label>Στρογγυλότητα: <b>'+S.card_radius+'</b> px<input type="range" min="0" max="32" data-sp="card_radius" value="'+S.card_radius+'"></label></div>'+
- '<div class="g2"><label>Φόντο ενότητας<input type="color" data-sp="bg" value="'+(S.bg||"#0b2d5e")+'"></label><label>Χρώμα κειμένου<input type="color" data-sp="fg" value="'+(S.fg||"#ffffff")+'"></label><label>Φόντο καρτών<input type="color" data-sp="card_bg" value="'+S.card_bg+'"></label></div>'+
+ '<details class="ac sub" open><summary>🎨 Στυλ και χρώματα<small>φόντο, γραμματοσειρά, στοίχιση, πλάτος</small></summary><div class="in2">'+
+ cxrow("data-spc","bg",S.bg,"Φόντο ενότητας")+cxrow("data-spc","fg",S.fg,"Χρώμα κειμένου")+cxrow("data-spc","ac",S.ac,"Χρώμα έμφασης")+
+ cxrow("data-spc","card_bg",S.card_bg,"Φόντο καρτών λογοτύπων")+
+ '<label>Κενό εσωτερικά: <b>'+S.padding+'</b> px<select data-sp="padding">'+opts([[0,"0"],[16,"16"],[24,"24"],[32,"32"],[38,"38"],[48,"48"],[64,"64"],[72,"72"],[96,"96"]],S.padding)+'</select></label>'+
+ '<label>Στρογγυλότητα ενότητας: <b>'+S.section_radius+'</b> px<input type="range" min="0" max="40" data-sp="section_radius" value="'+S.section_radius+'"></label>'+
+ '<label>Στοίχιση περιεχομένου<select data-sp="align">'+opts([["left","Αριστερά"],["center","Κέντρο"]],S.align)+'</select></label>'+
+ '<label>Κάρτες ανά σειρά<select data-sp="columns">'+opts([[1,"1 στήλη"],[2,"2 στήλες"],[3,"3 στήλες"]],S.columns)+'</select></label>'+
+ '<label>Ύψος κάρτας: <b>'+S.card_height+'</b> px<input type="range" min="100" max="300" step="2" data-sp="card_height" value="'+S.card_height+'"></label>'+
+ '<label>Ύψος λογοτύπου: <b>'+S.logo_height+'</b> px<input type="range" min="50" max="240" step="2" data-sp="logo_height" value="'+S.logo_height+'"></label>'+
+ '<label>Στρογγυλότητα καρτών: <b>'+S.card_radius+'</b> px<input type="range" min="0" max="32" data-sp="card_radius" value="'+S.card_radius+'"></label>'+
+ chk('data-sp="wide"',"Το φόντο να πιάνει όλο το πλάτος της οθόνης",S.wide)+'</div></details>'+
  '<div id="spl">'+S.items.map(function(x,i){return '<div class="box" data-spi="'+i+'"><div class="row"><b>Χορηγός '+(i+1)+'</b><span><button class="btn2" data-spa="up:'+i+'"'+(i?'':' disabled')+'>▲</button> <button class="btn2" data-spa="down:'+i+'"'+(i<S.items.length-1?'':' disabled')+'>▼</button> <button class="btn2" data-spa="del:'+i+'">Διαγραφή</button></span></div>'+
  '<label>Ονομασία<input data-spi-v="'+i+':name" maxlength="80" value="'+esc(x.name)+'"></label><label>Σύνδεσμος (προαιρετικός)<input data-spi-v="'+i+':url" type="url" value="'+esc(x.url)+'" placeholder="https://..."></label>'+
  (x.img?'<p><img src="'+esc(dmedia(x.img))+'" alt="" style="max-height:70px;max-width:100%;object-fit:contain;background:#fff;padding:6px;border-radius:5px"></p>':'<p class="hint">Δεν έχει ανέβει λογότυπο.</p>')+
  '<label>Ανέβασε / αντικατάστησε λογότυπο<input type="file" accept="image/*" data-spf="'+i+'"></label></div>'}).join('')+'</div><p><button class="btn2 pri" data-spa="add">+ Προσθήκη χορηγού</button></p>'}
+
  function ctl(){
   $("ctl").innerHTML=
   ac("team","Η ομάδα μας","κείμενο, φωτογραφίες, επιτελείο",teamEd())+ac("sponsors","Χορηγοί","κάρτες, λογότυπα, σειρά, χρώματα, θέση",sponsorEd())+
@@ -317,7 +326,8 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
    if(pp.split(":")[0]==="sx"&&kk==="wide")v=v||"";
    setPath(pp,v===false?"":v,false);if(pp.split(":")[0]==="team"&&t.type==="checkbox")D.team.blocks[+pp.split(":")[1]][kk]=t.checked;push();return}
   if(t.dataset.o){var f=DESIGN_FIELD[t.dataset.o];if(f){D.s[f.k]=f.t==="check"?t.checked:f.t==="range"?+t.value:t.value;var sp=document.querySelector('[data-ov="'+f.k+'"]');if(sp)sp.textContent=t.value}push();return}
-  if(t.dataset.sp){var sk=t.dataset.sp,sv=t.type==="range"||sk==="columns"?+t.value:t.value;D.sponsors[sk]=sv;push();return}
+  if(t.dataset.sp){var sk=t.dataset.sp,sv=t.type==="range"||["columns","padding"].indexOf(sk)>=0?+t.value:t.value;D.sponsors[sk]=sv;push();return}
+  if(t.dataset.spc){D.sponsors[t.dataset.spc]=t.value;push();return}
   if(t.dataset.spiV){var sq=t.dataset.spiV.split(":");D.sponsors.items[+sq[0]][sq[1]]=t.value;push();return}
   if(t.dataset.tb){var q1=t.dataset.tb.split(":"),b1=D.team.blocks[+q1[0]];if(b1){if(q1[1]==="paras")b1.paras=t.value.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean);else b1[q1[1]]=t.value}push();return}
   if(t.dataset.ti){var q2=t.dataset.ti.split(":"),b2=D.team.blocks[+q2[0]];if(b2&&b2.items[+q2[1]])b2.items[+q2[1]][q2[2]]=t.value;push();return}
@@ -347,6 +357,7 @@ function thumb(p,sq){return p?'<img class="th'+(sq?' lg':'')+'" src="'+esc(dmedi
   if(t.closest&&t.closest("[data-lk2]")){applyLook(+t.closest("[data-lk2]").dataset.lk2);return}
   if(t.dataset.cc){var cc=t.dataset.cc.split(".");D.colors[cc[0]][cc[1]]="";keep(ctl);push();return}
   if(t.id==="un"){if(UNDO){D=designClean(UNDO);UNDO=null;ctl();push()}return}
+  if(t.dataset.sp==="wide"){D.sponsors.wide=t.checked;push();return}
   if(t.dataset.spa){var z=t.dataset.spa.split(":");if(z[0]==="add"){if(D.sponsors.items.length>=24){say("Μέχρι 24 χορηγοί",1);return}D.sponsors.items.push({name:"",img:"",url:""})}else if(z[0]==="del"){if(!confirm("Να διαγραφεί ο χορηγός;"))return;D.sponsors.items.splice(+z[1],1)}else if(z[0]==="up"||z[0]==="down")mv(D.sponsors.items,+z[1],z[0]==="up"?-1:1);keep(ctl);push();return}
   if(t.dataset.ta){teamAct(t.dataset.ta);return}
   if(t.dataset.pr!=null){var p=DESIGN_PRESETS[+t.dataset.pr];["light","dark"].forEach(function(m){D.colors[m].navy=p.c[m].navy;D.colors[m].acc=p.c[m].acc});ctl();push();return}
