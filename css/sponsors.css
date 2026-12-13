@@ -1,13 +1,14 @@
-.sponsors-band{margin-top:64px;margin-bottom:12px;padding:var(--sp-pad,38px) 32px;background:var(--navy);border-radius:var(--sp-section-radius,12px);color:#fff}
-.sponsors-band .eb{color:var(--sp-accent,var(--acc));margin-bottom:8px}
-.sponsors-band h2{color:inherit;margin-bottom:8px}
-.sponsors-intro{max-width:560px;color:inherit;opacity:.78;margin:0 0 28px}
-.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
-.sponsor-card{min-width:0;min-height:var(--sp-card-height,174px);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;padding:22px;background:var(--sp-card-bg,#fff);border:0;border-radius:var(--sp-card-radius,12px);text-decoration:none;box-shadow:none;transition:transform .2s}
-.sponsor-card:hover{transform:translateY(-3px);box-shadow:none}
-.sponsor-card img{display:block;width:100%;height:var(--sp-logo-height,126px);max-width:100%;object-fit:contain}
-a.sponsor-card:focus-visible{outline:2px solid var(--sp-accent,var(--acc));outline-offset:4px}
-.sponsor-name{font-size:13px;font-weight:700;letter-spacing:.04em;text-align:center;color:var(--navy)}
+/* PAPEI SC sponsor strip — inspired by the partner area on mpamfc.gr */
+.sponsors-band{margin-top:64px;margin-bottom:12px;padding:var(--sp-pad,48px) 32px;background:var(--navy);border-radius:var(--sp-section-radius,0px);color:#fff;text-align:center}
+.sponsors-band .eb{color:var(--sp-accent,var(--acc));margin:0 0 8px;letter-spacing:.14em;text-transform:uppercase}
+.sponsors-band h2{color:inherit;margin:0 0 10px}
+.sponsors-intro{max-width:560px;color:inherit;opacity:.78;margin:0 auto 34px}
+.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:center;justify-items:center}
+.sponsor-card{min-width:0;width:100%;min-height:var(--sp-card-height,174px);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;padding:12px 20px;background:var(--sp-card-bg,transparent);border:0;border-radius:var(--sp-card-radius,0px);text-decoration:none;box-shadow:none;transition:opacity .2s}
+.sponsor-card:hover{opacity:.82;transform:none;box-shadow:none}
+.sponsor-card img{display:block;width:100%;height:var(--sp-logo-height,126px);max-width:340px;object-fit:contain}
+.sponsor-name{font-size:13px;font-weight:700;letter-spacing:.08em;text-align:center;color:inherit}
+a.sponsor-card:focus-visible{outline:2px solid var(--sp-accent,var(--acc));outline-offset:6px}
 .sponsors-band.sp-wide{border-radius:0;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax var(--navy)}
 .sponsor-grid.sp-align-left{justify-items:start}
-@media(max-width:600px){.sponsors-band{margin-top:48px;padding:var(--sp-pad,28px) 16px}.sponsor-grid{gap:12px;grid-template-columns:repeat(var(--sp-mobile-columns,2),minmax(0,1fr))!important}.sponsor-card{min-height:124px;padding:12px;border-radius:var(--sp-card-radius,9px)}.sponsor-card img{height:min(var(--sp-logo-height,94px),94px)}}
+@media(max-width:600px){.sponsors-band{margin-top:48px;padding:var(--sp-pad,32px) 16px}.sponsor-grid{gap:18px;grid-template-columns:repeat(var(--sp-mobile-columns,2),minmax(0,1fr))!important}.sponsor-card{min-height:112px;padding:8px 4px;border-radius:var(--sp-card-radius,0px)}.sponsor-card img{height:min(var(--sp-logo-height,94px),94px);max-width:100%}.sponsors-intro{margin-bottom:22px}}
