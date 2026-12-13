@@ -1,5 +1,5 @@
 /* PAPEI SC sponsor strip — inspired by the partner area on mpamfc.gr */
-.sponsors-band{margin-top:64px;margin-bottom:12px;padding:var(--sp-pad,48px) 32px;background:var(--navy);border-radius:var(--sp-section-radius,0px);color:#fff;text-align:center}
+.sponsors-band{margin-top:64px;margin-bottom:12px;padding:var(--sp-pad,48px) 32px;background:var(--navy);border-radius:var(--sp-section-radius,0px);color:#fff;text-align:center;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax var(--navy)}
 .sponsors-band .eb{color:var(--sp-accent,var(--acc));margin:0 0 8px;letter-spacing:.14em;text-transform:uppercase}
 .sponsors-band h2{color:inherit;margin:0 0 10px}
 .sponsors-intro{max-width:560px;color:inherit;opacity:.78;margin:0 auto 34px}
