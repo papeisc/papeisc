@@ -94,7 +94,7 @@ async function boot(){
  if(!a.length){$("app").innerHTML='<div class="box">Ο λογαριασμός δεν έχει δικαίωμα διαχειριστή. Δες το README (βήμα Supabase).<p><button class="btn2" id="out">Αποσύνδεση</button></p></div>';$("out").onclick=out;return}
  nav()}
 function out(){sb.auth.signOut().then(boot)}
-var TABS=[["players","Παίκτες"],["matches","Αγώνες"],["events","Γκολ"],["teams","Ομάδες"],["standings","Βαθμολογία"],["design","Εμφάνιση"],["tools","Εργαλεία"]];
+var TABS=[["players","Παίκτες"],["matches","Αγώνες"],["events","Γκολ"],["teams","Ομάδες"],["standings","Βαθμολογία"],["design","Σελίδα"],["tools","Εργαλεία"]];
 function nav(){$("app").innerHTML='<div class="bar2" id="tb">'+TABS.map(function(t){return'<button data-t="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+"</button>"}).join("")+'<button id="out">Έξοδος</button></div><div id="pg"></div>';
  $("out").onclick=out;$("tb").onclick=function(e){var t=e.target.dataset.t;if(t){tab=t;nav()}};window.onmessage=null;window.onbeforeunload=null;run(V[tab])}
 
