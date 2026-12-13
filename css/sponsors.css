@@ -1,9 +1,9 @@
-.sponsors-intro{max-width:560px;color:var(--mute);margin:-8px 0 24px}
-.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.sponsor-card{min-width:0;min-height:220px;border:1px solid var(--line);border-radius:var(--r,8px);background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
-a.sponsor-card:hover,a.sponsor-card:focus-visible{transform:translateY(-3px);border-color:var(--acc);outline:none;box-shadow:0 10px 28px rgba(0,0,0,.12)}
-.sponsor-card img{display:block;width:100%;height:112px;max-width:100%;object-fit:contain}
-.sponsor-name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.02em;text-align:center}
-a.sponsor-card .sponsor-name{color:var(--ink)}
-@media(max-width:520px){.sponsor-grid{gap:10px}.sponsor-card{min-height:160px;padding:18px 10px;gap:12px}.sponsor-card img{height:82px}.sponsor-name{font-size:12px;letter-spacing:0}}
-@media(max-width:360px){.sponsor-grid{gap:8px}.sponsor-card{padding-inline:7px}.sponsor-name{font-size:11px}}
+.sponsors-band{margin-top:64px;margin-bottom:12px;padding:34px 32px 38px;background:var(--navy);border-radius:var(--r,8px);color:#fff}
+.sponsors-band .eb{color:rgba(255,255,255,.7)}
+.sponsors-band h2{color:#fff;margin-bottom:8px}
+.sponsors-intro{max-width:560px;color:rgba(255,255,255,.76);margin:0 0 26px}
+.sponsor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center}
+.sponsor-logo{min-width:0;min-height:150px;display:flex;align-items:center;justify-content:center;padding:10px 18px;text-decoration:none}
+.sponsor-logo img{display:block;width:100%;height:145px;object-fit:contain}
+a.sponsor-logo:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+@media(max-width:600px){.sponsors-band{margin-top:48px;padding:28px 18px 30px}.sponsor-grid{gap:10px}.sponsor-logo{min-height:112px;padding:6px}.sponsor-logo img{height:108px}}
