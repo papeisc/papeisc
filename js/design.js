@@ -259,7 +259,7 @@ function applyDesign(s){
   var st=tVars(o),pb=o.pb!=null?o.pb:(o.bg?44:null);if(o.pt!=null)st+="padding-top:"+o.pt+"px;";if(pb!=null)st+="padding-bottom:"+pb+"px;";
   if(o.bg)st+="margin-top:"+(o.pt!=null?0:0)+"px;";
   el.setAttribute("style",st);el.classList.add("sxs");el.classList.toggle("sxw",!!(o.wide&&o.bg))});
- var sh=document.getElementById("sponsors");if(sh){sh.style.background=d.sponsors.bg||"var(--navy)";sh.style.color=d.sponsors.fg||"#ffffff";sh.style.borderRadius=d.sponsors.section_radius+"px";sh.style.padding=d.sponsors.padding+"px 32px";sh.style.textAlign=d.sponsors.align;}
+ var sh=document.getElementById("sponsors");if(sh){sh.style.background=d.sponsors.bg||"var(--navy)";sh.style.setProperty("--sp-bg",d.sponsors.bg||"var(--navy)");sh.style.color=d.sponsors.fg||"#ffffff";sh.style.borderRadius=d.sponsors.section_radius+"px";sh.style.padding=d.sponsors.padding+"px 32px";sh.style.textAlign=d.sponsors.align;}
  var vi=0;d.sections.forEach(function(x){var el=document.getElementById(x.id);if(el){var show=!el.hidden;el.classList.toggle("alt",show&&vi%2===1);if(show)vi++}});
  if(nav)nav.innerHTML=d.sections.filter(function(x){return x.on&&DESIGN_NAV.indexOf(x.id)>=0&&(x.id!=="team"||hasTeam)}).map(function(x){var t=d.texts[{nextsec:"next_eb",mc:"mc_h",matches:"matches_eb",table:"table_eb",roster:"roster_h",stats:"stats_h"}[x.id]];var lg=x.id==="team"?(d.texts.team_nav||"Η ομάδα"):DESIGN_SECTIONS[x.id];return"<a href=\"#"+x.id+"\"><span class=\"nl\">"+lg+"</span><span class=\"ns\">"+(DESIGN_NAV_SHORT[x.id]||lg)+"</span></a>"}).join("");
  if(window.animScan)window.animScan();
