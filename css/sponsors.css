@@ -11,4 +11,4 @@ a.sponsor-card:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:600px){.sponsors-band{margin-top:48px;padding:28px 16px 30px}.sponsor-grid{gap:12px}.sponsor-card{min-height:124px;padding:12px;border-radius:9px}.sponsor-card img{height:min(var(--sp-logo-height,94px),94px)}}
 
 .sponsor-name{font-size:13px;font-weight:700;letter-spacing:.04em;text-align:center;color:var(--navy);}
-@media(max-width:600px){.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.sponsor-grid{grid-template-columns:repeat(var(--sp-mobile-columns,2),minmax(0,1fr))!important}}
